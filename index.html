@@ -1,0 +1,817 @@
+<!doctype html><html><head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"><meta http-equiv="X-UA-Compatible" content="ie=edge"><title>Document</title>
+    <style>@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-display: swap;
+  src: url(assets/dd44e0fc642bcee526f88d872435dcbb.ttf) format('truetype');
+}
+</style><style>@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/c5c3b9b91ff2c85ab6dcf666f5d852b0.ttf) format('truetype');
+}
+</style><style>
+      *, *:before, *:after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-rendering: geometricprecision !important;
+      }
+      /* === СКРЫТИЕ ВОДЯНОГО ЗНАКА FLYVI === */
+      .flyvi-watermark-canvas,
+      #watermark {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      /* =================================== */
+      .backgroundWrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      .background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+      .background img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .framesGrid {
+        display: flex;
+        flex-flow: row wrap;
+        gap: 10px;
+      }
+      .frame {
+        position: relative;
+        /* overflow: hidden; */
+      }
+      .framePrev {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1 !important;
+        transform: translate(0, 0);
+      }
+      .permanentAnimWrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      .frameTransition {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 100 !important;
+        transform: translate(0, 0);
+      }
+
+      .overlayWrapper {
+        position: absolute;
+        top: 0%;
+        left: 0%;
+        right: 0%;
+        bottom: 0%;
+        z-index: 200;
+      }
+
+      .media {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+      }
+      .media-background {
+        top: 0px;
+        left: 0px;
+      }
+      .media svg {
+        width: 100%;
+        height: 100%;
+      }
+      .media.media-element {
+        object-fit: contain;
+      }
+      .mediaWrapper {
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cropped {
+        overflow: hidden !important;
+      }
+      .mediaWrapperImage {
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mediaWrapperImageClip {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .photo-dash-stroke {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+      .vignette {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+      }
+      .table-row {
+        width: 100%;
+        max-width: 100%;
+      }
+      .table-text {
+        text-align: center;
+        white-space: normal;
+        word-wrap: break-word;
+        width: 100%;
+        overflow-wrap: break-word;
+      }
+      .table-text p, span {
+        margin-bottom: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+      .frameWrapper {
+        position: relative;
+      }
+      .flyvi-watermark-canvas {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+      }
+      .flyvi-watermark-logo {
+        position: absolute;
+        right: 3%;
+        bottom: 3%;
+        user-select: none;
+        width: 30%;
+        opacity: 0.6;
+        background: rgba(0,0,0,0.2);
+        padding: 2%;
+        border-radius: 1rem;
+      }
+      .wrapper-mask {
+        transform-origin: 0 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        /* for editor compatibility with ff fix */
+        border: 0.009px solid transparent;
+      }
+      .wrapper-mask img {
+        opacity: 1 !important;
+      }
+      .sticker-wrapper {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+      .sticker-shadow1 {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        position: absolute;
+        bottom: -23px;
+        left: 0px;
+        z-index: -90;
+      }
+      .sticker-shadow1 svg {
+        min-width: 113%;
+      }
+      .figure-svg svg {
+        overflow: visible !important;
+      }
+      .sticker-shadow {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .sticker-text p {
+        margin: 0px 5%;
+      }
+      .flyvi-render-decor_mask {
+        position: absolute;
+        user-select: none;
+        pointer-events: none;
+        object-fit: cover;
+      }
+      .flyvi-watermark-logo > img {
+        width: 100%;
+      }
+      .font-editor-container p {
+        margin-bottom: 0;
+        font-synthesis: weight style;
+        /* width: 100%; */
+      }
+      .font-editor-container span[style*="text-decoration: line-through;"] div {
+        text-decoration: line-through;
+      }
+      .font-editor-container span[style*="text-decoration: underline;"] div {
+        text-decoration: underline;
+      }
+      .flyvi-text span[style*="-webkit-background-clip: text"] {
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        padding: 0 0.5em;
+        margin: 0 -0.5em;
+      }
+      .flyvi-text {
+        counter-reset: list 0;
+      }
+      .flyvi-text p:not([style*="list-style-type: none;"]) {
+        counter-reset: list 0;
+      }
+      .flyvi-text p[style*="list-style-type: none;"] {
+        counter-increment: list;
+      }
+      .flyvi-text p[style*="list-style-type: none;"]::before{
+        position: absolute;
+        left: 10px;
+        letter-spacing: 0;
+        content: counter(list) ". ";
+      }
+      .flyvi-text p[style*="list-style-type: decimal;"]::marker {
+        width: 1.7em;
+        content: counter(list) ". ";
+      }
+      /* "; " в начале обязательно: иначе селектор-подстрока ловит и "-webkit-text-fill-color: transparent"
+         (градиентный текст) и делает линии подчёркивания/зачёркивания прозрачными */
+      .flyvi-text[style*="; color: transparent"] span{
+        color: transparent!important;
+      }
+
+      @supports (font-synthesis-weight: none) {
+        .synthetic-bold-stroke {
+          font-synthesis-weight: none;
+          -webkit-text-stroke-width: calc(var(--export-text-stroke-width, 0px) + 1em / 32);
+        }
+      }
+
+      .flyvi-sticker {
+        counter-reset: list 0;
+        text-align: center;
+        white-space: normal;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: auto 0;
+      }
+      .flyvi-figure {
+        counter-reset: list 0;
+        text-align: center;
+        white-space: normal;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .flyvi-sticker p {
+        margin: 0px 5%;
+      }
+      .flyvi-sticker p:not([style*="list-style-type: none;"]) {
+        counter-reset: list 0;
+      }
+      .flyvi-sticker p[style*="list-style-type: none;"] {
+        counter-increment: list;
+      }
+      .flyvi-sticker p[style*="list-style-type: none;"]::before{
+        position: absolute;
+        left: calc(10px * var(--export-scale, 1));
+        letter-spacing: 0;
+        content: counter(list) ". ";
+      }
+      .flyvi-sticker .numbered[style*="margin-left: 1.7em"]::before {
+        left: 0.5em;
+      }
+      .flyvi-sticker p[style*="list-style-type: decimal;"]::marker {
+        width: 1.7em;
+        content: counter(list) ". ";
+      }
+      .flyvi-sticker[style*="; color: transparent"] span{
+        color: transparent!important;
+      }
+
+
+      .animation__spanParent{
+        -webkit-background-clip: text!important;
+      }
+
+      .animation__charWrapper{
+        background-color: inherit;
+      }
+
+      .flyvi-render-decor_drawing {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .table-decor {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        table-layout: auto;
+      }
+      .table-data {
+        position: relative;
+        vertical-align: middle;
+      }
+      .numbered[style*="margin-left: 1.7em"] {
+        display: block;
+        counter-increment: section;
+      }
+      .numbered[style*="margin-left: 1.7em"]::before {
+        content: counter(section) ". ";
+        position: absolute;
+        left: calc(20px * var(--export-scale, 1) + var(--list-marker-shift, 0px));
+        letter-spacing: 0;
+      }
+      .infographic-value {
+        font-family: sans-serif;
+        /* transform: none !important; */
+      }
+      .line-svg {
+        display: block;
+        position: absolute;
+        min-height: 1px;
+        min-width: 1px;
+        overflow: visible;
+      }
+      .flyvi-render-decor_figure svg {
+        overflow: visible !important;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+      .path-wrapper {
+        display: flex;
+        min-width: 100%;
+        min-height: 100%;
+        top: 0px;
+        left: 0px;
+      }
+
+
+      .figure-square p {margin: 0px 5%;}
+      .figure-heart p {margin: 0px 15%;}
+      .figure-rounded-square p {margin: 0px 5%;}
+      .figure-star1 p {margin: 0px 29%;}
+      .figure-star2 p {margin: 0px 28%;}
+      .figure-star3 p {margin: 0px 23%;}
+      .figure-arrows p {margin: 0px 20%;}
+      .figure-arrow-left p {margin: 0px 20%;}
+      .figure-arrow-right p {margin: 0px 20%;}
+      .figure-arrow-top p {margin: 0px 28%;}
+      .figure-arrow-bottom p {margin: 0px 28%;}
+      .figure-pentagon p {margin: 0px 23%;}
+      .figure-rect1 p {margin: 0px 24%;}
+      .figure-rect2 p {margin: 0px 24%;}
+      .figure-rect3 p {margin: 0px 20%;}
+      .figure-rect4 p {margin: 0px 12%;}
+      .figure-octagon p {margin: 0px 20%;}
+      .figure-octagon1 p {margin: 0px 20%;}
+      .figure-octagon2 p {margin: 0px 20%;}
+      .figure-hexagon p {margin: 0px 20%;}
+      .figure-rev-hexagon p {margin: 0px 20%;}
+      .figure-rhombus p {margin: 0px 24%;}
+      .figure-circle p {margin: 0px 19%;}
+      .figure-triangle {margin-top: 30%}
+      .figure-triangle1 {margin-bottom: 30%}
+      .figure-triangle p {margin: 0px 27%;}
+      .figure-triangle1 p {margin: 0px 27%;}
+      .figure-polygon p {margin: 0px 19%;}
+      .figure-polygon1 p {margin: 0px 19%;}
+      .figure-polygon2 p {margin: 0px 19%;}
+      .figure-polygon3 p {margin: 0px 19%;}
+      .figure-polygon4 {margin-bottom: 15%;}
+      .figure-polygon4 p {margin: 0px 5%;}
+      .figure-polygon5 {margin-bottom: 18%;}
+      .figure-polygon5 p {margin: 0px 5%;}
+      .figure-polygon6 p {margin: 0px 5%;}
+      .figure-polygon7 p {margin: 0px 18%;}
+      .figure-polygon8 {margin-bottom: 20%;}
+      .figure-polygon8 p {margin: 0px 5%;}
+      .figure-polygon9 {margin-top: 20%;}
+      .figure-polygon9 p {margin: 0px 5%;}
+      .figure-pointer p {margin: 0px 22%;}
+      .figure-dialog {margin-bottom: 20%;}
+      .figure-dialog p {margin: 0px 5%;}
+      .figure-dialog1 {margin-bottom: 10%;}
+      .figure-dialog1 p {margin: 0px 10%;}
+      .figure-cloud p {margin: 0px 21%;}
+      .figure-cross p {margin: 0px 5%;}
+      .figure-cross1 p {margin: 0px 30%;}
+      .figure-rectangle p {margin: 0px 23%;}
+      .figure-rectangle1 p {margin: 0px 23%;}
+      .figure-trapezoid p {margin: 0px 25%;}
+      .figure-trapezoid1 p {margin: 0px 25%;}
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .mainFrame {
+        overflow: hidden;
+      }
+
+      #fpsDot {
+        z-index: 600;
+        min-width: 50px;
+        max-height: 100px;
+        height: 100%;
+        bottom: 0;
+        font-size: 80px;
+        font-weight: 700;
+        position: absolute;
+        overflow: hidden;
+        transition: all 0.1s linear;
+        background-color: #ffffff;
+      }
+      #fpsDot1 {
+        z-index: 500;
+        width: 80px;
+        height: 500px;
+        top: 100%;
+        font-size: 80px;
+        font-weight: 700;
+        position: absolute;
+        overflow: hidden;
+        transition: all 0.1s linear;
+      }
+    </style>
+<style>@font-face {
+    font-family: 'Amatic SC';
+    src: url('assets/020591bbe21b9e9a5738a2a1cc7a08d5.woff2') format('woff2'),
+        url('assets/42f8758268e1520413dfca2abafc5eb6.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+</style><style>@font-face {
+    font-family: 'HeliosCondBlack';
+    src: url('assets/e39ecb4f6bee900029ee517ebd29186e.woff2') format('woff2'),
+        url('assets/ea5fb94515f680419dc3f9ecead43343.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+}
+
+</style></head><body>
+  <div id="app"><div class="framesGrid"><div id="mainFrame" class="frameWrapper" style="width: 1920px; height: 2036px;"><div class="frame" style="width: 1920px; height: 2036px; overflow: hidden; border-radius: 0px;" data-flyvi-page="1"> <div class="frameTransition" style="width: 1920px; height: 2036px;"><div class="permanentAnimWrapper permanentAnimation-526646552" style="transform-origin: 960px 540px;"><div class="backgroundWrapper" id="animation-526646552" pageanimationduration="0" style="width: 1920px; height: 2036px;"><div class="background" style="background-color: rgb(48, 48, 48);"></div></div></div><div class="permanentAnimWrapper permanentAnimation-526648022" style="transform-origin: 960px 503.275px;"><div class="mediaWrapperImage" id="animation-526648022" pageanimationduration="0" style="position: absolute; width: 1920px; height: 1006.55px; transform: translate(0px, 0px) rotate(0deg); opacity: 0.56; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="mediaWrapperImageClip cropped"><div style="position: absolute; width: 1920px; height: 1409.16px; transform: translate(0px, -0.005px) scale(1, 1);"><img src="assets/f42d4ee852e0a329d6d0f3c8ef9e8103.png" class="media" style="filter: url(&quot;#filter_id-526648022&quot;);"> <div><svg viewBox="0 0 1920 1006.55" width="1920" height="1006.55" style="position: absolute; pointer-events: none; overflow: visible;"></svg> </div></div></div> </div></div><div class="permanentAnimWrapper permanentAnimation-526648219" style="transform-origin: 929.995px 491.21px;"><div class="font-editor-container" id="animation-526648219" pageanimationduration="0" style="position: absolute; width: 2101.99px; height: 1032.42px; transform: translate(-121px, -25px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="sticker-wrapper media"><div id="font-editor-preview-526648219" class="flyvi-figure sticker-shadow figure-square" style="color: rgb(0, 0, 0); display: inline-block; font-size: 75px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-2e2d9c05-e115-46e9-981e-886b7b8193da);"> <br> </span></p></div>  <div class="figure-wrapper" style="position: absolute; z-index: -1; color: rgba(0, 0, 0, 0.537); width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="10.509949999999998" stroke="#00000000" stroke-linecap="butt" style="overflow: visible;"> <g><rect x="0" y="0" width="100%" height="100%" rx="0" ry="0" fill="#00000089"></rect></g></svg></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647786" style="transform-origin: 960.075px 1280.91px;"><div class="font-editor-container" id="animation-526647786" pageanimationduration="0" style="position: absolute; width: 1998.15px; height: 547.83px; transform: translate(-39px, 1007px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="sticker-wrapper media"><div id="font-editor-preview-526647786" class="flyvi-figure sticker-shadow figure-square" style="color: rgb(0, 0, 0); display: inline-block; font-size: 75px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-a6cba591-e88a-47b5-952c-466bd8716cd5); color: rgb(255, 255, 255);"> <br> </span></p></div>  <div class="figure-wrapper" style="position: absolute; z-index: -1; width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="9.99075" stroke="#2E151500" stroke-linecap="butt" style="overflow: visible;"><defs><linearGradient id="gradient526647786" x1="10%" x2="90%" y1="20%" y2="80%"><stop offset="0%" stop-color="
+        #ff2370ff
+        "></stop><stop offset="100%" stop-color="
+        #ff8e05ff
+        "></stop></linearGradient> </defs> <g><rect x="0" y="0" width="100%" height="100%" rx="0" ry="0" fill="url(#gradient526647786)"></rect></g></svg></div></div></div></div><div class="permanentAnimWrapper permanentAnimation-526647756" style="transform-origin: 675.05px 258.5px;"><div class="font-editor-container" id="animation-526647756" pageanimationduration="0" style="position: absolute; width: 1250.1px; height: 223px; transform: translate(50px, 141px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div id="font-editor-preview-526647756" class="flyvi-text media" style="position: absolute; top: 0px; left: 0px; color: rgb(255, 255, 255); display: inline-block; font-size: 186px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: HeliosCondBlack, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; --list-marker-shift: 0px; background: rgba(255, 255, 255, 0); border-radius: 0px; box-sizing: content-box; height: auto;"><p><span style="font-family: HeliosCondBlack, var(--font-4a1ec71b-cda3-4c84-a931-5b585c435c54); color: rgb(255, 255, 255); background-image: none; background-clip: unset; -webkit-text-fill-color: unset; font-weight: 900;">Усть-Илимск</span></p></div></div></div><div class="permanentAnimWrapper permanentAnimation-526648480" style="transform-origin: 277.23px 392.855px;"><div class="font-editor-container" id="animation-526648480" pageanimationduration="0" style="position: absolute; width: 178.46px; height: 57.71px; transform: translate(188px, 364px) rotate(0deg) scale(1, 1); opacity: 1; display: flex; align-items: center; justify-content: center; z-index: auto !important;"><div class="sticker-wrapper media"><div id="font-editor-preview-526648480" class="flyvi-figure sticker-shadow figure-rect4" style="color: rgb(0, 0, 0); display: inline-block; font-size: 47px; line-height: 1.2; text-align: center; letter-spacing: 0px; opacity: 1; overflow-wrap: break-word; white-space: normal; width: 100%; font-family: Roboto, &quot;Times New Roman&quot;, serif; padding: 0px; --export-scale: 1; box-sizing: content-box; height: auto;"><p><span style="font-family: Roboto, var(--font-830665cd-27ac-4156-b6de-113e512dbf65);"> <br> </span></p></div> <div class="figure-svg" style="position: absolute; z-index: -1; width: 100%; height: 100%;"><svg stroke-dasharray="0" stroke-width="0.25" stroke="#00000000" stroke-linecap="butt" vector-effect="non-scaling-stroke" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="54" height="28" viewBox="0 0 54 28" fill="url(#gradient-526648480)"><defs><linearGradient id="gradient-526648480" x1="13%" x2="87%" y1="17%" y2="83%"> <stop offset="0%" stop-color="
+        #ff2370ff
+        "></stop><stop offset="98.6046511627907%" stop-color="
+        #ff8e05ff
+        "></stop> </linearGradient></defs>
+<rect width="53.4303" height="27.4988" rx="13.7494"></rect>
+</svg></div> </div></div></div></div> <div class="overlayWrapper" style="width: 1920px; height: 2036px;"></div></div> </div></div>  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div id="app"><div class="framesGrid"><div id="mainFrame" class="frameWrapper" style="width: 1920px; height: 1080px;"><div class="frame" style="width: 1920px; height: 1080px; overflow: hidden; border-radius: 0px;" data-flyvi-page="2"> <div class="frameTransition" style="width: 1920px; height: 1080px;"><div class="permanentAnimWrapper permanentAnimation-526648793" style="transform-origin: 960px 540px;"><div class="backgroundWrapper" id="animation-526648793" pageanimationduration="0" style="width: 1920px; height: 1080px;"><div class="background" style="background-color: rgb(255, 255, 255);"></div></div></div></div> <div class="overlayWrapper" style="width: 1920px; height: 1080px;"></div></div> </div></div>  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div id="app"><div class="framesGrid"><div id="mainFrame" class="frameWrapper" style="width: 1920px; height: 1080px;"><div class="frame" style="width: 1920px; height: 1080px; overflow: hidden; border-radius: 0px;" data-flyvi-page="3"> <div class="frameTransition" style="width: 1920px; height: 1080px;"><div class="permanentAnimWrapper permanentAnimation-526648801" style="transform-origin: 960px 540px;"><div class="backgroundWrapper" id="animation-526648801" pageanimationduration="0" style="width: 1920px; height: 1080px;"><div class="background" style="background-color: rgb(255, 255, 255);"></div></div></div></div> <div class="overlayWrapper" style="width: 1920px; height: 1080px;"></div></div> </div></div>  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
